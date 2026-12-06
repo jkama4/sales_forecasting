@@ -9,6 +9,13 @@ To start, first clone the project, and then move to the project:
 cd ~/path/to/project/sales_forecasting
 ```
 
+The ```data``` directory is purposely left empty. You don't usually push your datasets along on
+GitHub. Dowload the files the 
+[Canvas](https://canvas.uva.nl/courses/59836/pages/final-project-sales-time-series-forecasting-also-see-the-actual-assignment), 
+and add them to your own data directory. The data direcotory's contents are in the 
+```.gitignore``` file, so you can safely push updates made after adding the datasets.
+
+
 ## No venv (not recommended)
 To set up everything without  using a virtual env, which I strongly discourage, simply use 
 ```pip install requirements.txt```.
