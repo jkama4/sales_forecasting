@@ -1,0 +1,8 @@
+{
+  "combination": [
+    "TSB x weekday",
+    "Top-down SARIMA (store total)",
+    "Hybrid DR (per-item dense + top-down sparse)"
+  ],
+  "reconcile_to_dr_total": false
+}

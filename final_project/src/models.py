@@ -51,24 +51,19 @@ def price_index(D, origin):
     return np.log((rel * w[:, None]).sum(0))
 
 
-def dr_store_total(D, origin, K, use_price=False, train_days=730):
-    from statsforecast import StatsForecast
-    from statsforecast.models import AutoARIMA
+def dr_store_total(D, origin, K, order, use_price=False, train_days=730):
+    """Store total = calendar regressors (+ K Fourier pairs) + stationary ARMA errors."""
+    from statsmodels.tsa.statespace.sarimax import SARIMAX
     C = afcs.calendar_features(D["cal"], K=max(K, 1))
     cols = afcs.regressor_names(K=K)
     if use_price:
         C["log_price_index"] = price_index(D, origin)
         cols = cols + ["log_price_index"]
-    dates = D["cal"].date.values
     total = D["Y"][:, :origin].sum(0)
     lo = origin - train_days
-    df = pd.DataFrame({"unique_id": "total", "ds": dates[lo:origin], "y": total[lo:origin]})
-    fut = pd.DataFrame({"unique_id": "total", "ds": dates[origin:origin + H]})
-    for c in cols:
-        df[c] = C[c].values[lo:origin]
-        fut[c] = C[c].values[origin:origin + H]
-    sf = StatsForecast(models=[AutoARIMA(season_length=1, max_d=0, alias="DR")], freq="D")
-    return sf.forecast(df=df, h=H, X_df=fut)["DR"].values
+    m = SARIMAX(total[lo:origin], exog=C.loc[lo:origin - 1, cols].values, order=tuple(order),
+                trend="c").fit(disp=False, maxiter=300)
+    return m.forecast(H, exog=C.loc[origin:origin + H - 1, cols].values)
 
 
 def top_down(D, origin, tot_fc):
@@ -226,3 +221,13 @@ def hybrid_dr(D, origin, td_items, train_days=730):
     F = td_items.copy()
     F[idx] = np.clip(afcs.wide_from_sf(fc, items[idx], "DRi"), 0, None)
     return F
+
+
+# ------------------------------------------------ SARIMA on the store total
+SARIMA_ORDER, SARIMA_SEASONAL = (1, 0, 1), (0, 1, 1, 7)     # chosen by AICc in notebook 04
+
+
+def sarima_store_total(D, origin, train_days=730):
+    from statsmodels.tsa.statespace.sarimax import SARIMAX
+    t = D["Y"][:, origin - train_days:origin].sum(0).astype(float)
+    return SARIMAX(t, order=SARIMA_ORDER, seasonal_order=SARIMA_SEASONAL).fit(disp=False).forecast(H)
