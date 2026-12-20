@@ -1,50 +1,44 @@
-# Sales Forecasting
-For this project, I'd recommend using [Python (3.12.x)](https://www.python.org/downloads/). For 
-managing dependencies, I always use [Poetry](https://python-poetry.org/docs/).
-To install Poetry, simply use ```pip install poetry```.
+# Sales Forecasting (AFCS 2026 final project)
 
-To start, first clone the project, and then move to the project:
+Forecasting 28 days of daily unit sales for the 823 FOODS_3 items of Walmart store TX_3 (M5 subset).
 
-```
-cd ~/path/to/project/sales_forecasting
-```
-
-The ```data``` directory is purposely left empty. You don't usually push your datasets along on
-GitHub. Dowload the files the 
-[Canvas](https://canvas.uva.nl/courses/59836/pages/final-project-sales-time-series-forecasting-also-see-the-actual-assignment), 
-and add them to your own data directory. The data direcotory's contents are in the 
-```.gitignore``` file, so you can safely push updates made after adding the datasets.
-
-## No venv (not recommended)
-To set up everything without  using a virtual env, which I strongly discourage, simply use 
-```pip install requirements.txt```.
-
-## Setting up the Environment
-The first step is to install Poetry globally (if you haven't done so already):
-```
-pip install poetry
-```
-
-Move to the project directory:
+## Folder structure
 
 ```
-cd ~/path/to/sales_forecasting # NOTE: NOT the one in /src !!!
+.vscode/       editor settings (Python interpreter, src/ on the import path)
+data/          the course CSV files (not in git, see below)
+figures/       figures saved by the notebooks for the report and slides
+notebooks/     analysis notebooks, run in order
+  00_first_exploration_jayden.ipynb   first look at the data (Jayden)
+  01_exploratory_analysis.ipynb       EDA for the report (Akira)
+reference/     background material
+results/       tables and CV results written by the notebooks
+src/           shared code: constants.py (data paths), features.py (FeatureTable), utils.py
+submission/    final forecast file
 ```
 
-Create the virtual environment:
+## Data
+
+The `data/` folder is kept out of git. Download these files from Canvas and put them in `data/`:
+
+- `calendar_afcs2026.csv`
+- `sell_prices_afcs2026.csv`
+- `sales_train_validation_afcs2026.csv`
+- `sales_test_validation_afcs2026.csv`
+- `sales_test_evaluation_afcs_2026.csv` (only for the final score, never for training)
+- `sample_submission_afcs2026.csv`
+
+## Setup
+
+Use Python 3.12.
 
 ```
-poetry install
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-Activate it:
-
-```
-$(poetry env activate) # for macOS or Linux
-poetry env activate # for Windows
-```
-
-Or use `poetry shell` as an alternative.
+Open a notebook in `notebooks/` and run it top to bottom. Each notebook adds `../src` to the import path, so `import constants` and `from features import FeatureTable` work.
 
 ## Useful Functions/Methods (Cheat Sheet)
 Since we're using Python rather than R, I let Claude make a quick overview of all functions 

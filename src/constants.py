@@ -1,6 +1,6 @@
 from pathlib import Path
 
-PROJECT_ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pyproject.toml").exists())
+PROJECT_ROOT = Path(__file__).resolve().parents[1]  # repo root (src/ is one level down)
 DATA_DIR = PROJECT_ROOT / "data"
 
 CSV_FILES = {

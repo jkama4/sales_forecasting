@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from sales_forecasting import utils
+import utils
 
 
 class FeatureTable:
