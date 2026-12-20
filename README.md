@@ -42,7 +42,7 @@ The data files are not included. Put these course files in `data/` with exactly 
 
 ## How to run
 
-Use Python 3.12.
+Use Python 3.12 or newer (the results were made with Python 3.14).
 
 ```
 python3 -m venv .venv
