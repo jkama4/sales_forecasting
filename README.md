@@ -19,6 +19,7 @@ notebooks/     analysis notebooks, run in order
   05_lightgbm.ipynb                      one LightGBM model for all items
   06_ensemble.ipynb                      combinations of the best models and a table of all models
   07_final_forecast.ipynb                final forecast, test score and submission file
+  08_stock_levels_and_sales_jump.ipynb   90% stock levels per item and why the forecasts are too low
 reference/     background material
 results/       cross-validation and test tables written by the notebooks
 src/           shared code
@@ -37,7 +38,7 @@ The data files are not included. Put these course files in `data/` with exactly 
 - `sell_prices_afcs2026.csv`
 - `sales_train_validation_afcs2026.csv`
 - `sales_test_validation_afcs2026.csv` (if your copy is called `..._afcs2025.csv`, rename it)
-- `sales_test_evaluation_afcs_2026.csv` (read only once, in notebook 07, to score the final forecast)
+- `sales_test_evaluation_afcs_2026.csv` (used only after the final forecast is made: notebook 07 scores it and notebook 08 analyses it)
 - `sample_submission_afcs2026.csv`
 
 ## How to run
