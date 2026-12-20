@@ -14,9 +14,12 @@ notebooks/     analysis notebooks, run in order
   02_benchmarks.ipynb                 benchmark methods under time series cross-validation
   03_exponential_smoothing.ipynb      SES, ETS, Croston and TSB per item
   04_arima_and_dynamic_regression.ipynb  ARIMA per item, SARIMA and a regression with SNAP and events on the store total
+  05_lightgbm.ipynb                   one LightGBM model for all items
+  06_ensemble.ipynb                   combinations of the best models and a table of all models
+  07_final_forecast.ipynb             final forecast, test score and submission file
 reference/     background material
 results/       tables and CV results written by the notebooks
-src/           shared code: constants.py (data paths), features.py (FeatureTable), utils.py
+src/           shared code: constants.py (data paths), features.py (FeatureTable), utils.py, models.py (methods for 06 and 07)
 submission/    final forecast file
 ```
 
