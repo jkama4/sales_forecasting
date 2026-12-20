@@ -12,6 +12,7 @@ notebooks/     analysis notebooks, run in order
   00_first_exploration.ipynb          first look at the data
   01_exploratory_analysis.ipynb       EDA for the report (Akira)
   02_benchmarks.ipynb                 benchmark methods under time series cross-validation
+  03_exponential_smoothing.ipynb      SES, ETS, Croston and TSB per item
 reference/     background material
 results/       tables and CV results written by the notebooks
 src/           shared code: constants.py (data paths), features.py (FeatureTable), utils.py
