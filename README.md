@@ -9,7 +9,7 @@ Forecasting 28 days of daily unit sales for the 823 FOODS_3 items of Walmart sto
 data/          the course CSV files (not in git, see below)
 figures/       figures saved by the notebooks for the report and slides
 notebooks/     analysis notebooks, run in order
-  00_first_exploration_jayden.ipynb   first look at the data (Jayden)
+  00_first_exploration.ipynb          first look at the data
   01_exploratory_analysis.ipynb       EDA for the report (Akira)
 reference/     background material
 results/       tables and CV results written by the notebooks
