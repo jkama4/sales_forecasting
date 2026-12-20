@@ -15,6 +15,14 @@ def clean_ids(df: pd.DataFrame, col: str) -> pd.DataFrame:
     return df[col].apply(lambda s: s.removesuffix("_TX_3_validation"))
 
 
+def wide_sales(train: pd.DataFrame, validation: pd.DataFrame) -> pd.DataFrame:
+    """Units sold per item (rows) and day number (columns), training days followed by the validation days."""
+    wide = train.merge(validation, on="id").set_index("id")
+    wide.index = wide.index.str.removesuffix("_TX_3_validation")
+    wide.columns = wide.columns.str[2:].astype(int)
+    return wide
+
+
 def reshape_sales_df(sales: pd.DataFrame) -> pd.DataFrame:
     day_cols = [c for c in sales.columns if c.startswith("d_")]
     sales[day_cols] = sales[day_cols].astype("int16")

@@ -11,3 +11,6 @@ CSV_FILES = {
     "test_evaluation": DATA_DIR / "sales_test_evaluation_afcs_2026.csv",
     "sample_submission": DATA_DIR / "sample_submission_afcs2026.csv",
 }
+
+H = 28                              # forecast horizon in days
+ORIGINS = [1829, 1857, 1885, 1913]  # last observed day of each cross-validation window
